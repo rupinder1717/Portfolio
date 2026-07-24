@@ -1,0 +1,87 @@
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+  text-shadow: 0 0 10px rgba(255, 180, 84, 0.4);
+  margin: 0 0 2rem;
+}
+
+.about {
+  position: relative;
+  z-index: 1;
+  padding: 8rem 2.5rem;
+}
+
+.about__inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.about__body {
+  max-width: 640px;
+}
+
+.about__para {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--bone-dim);
+  margin: 0 0 1.4rem;
+}
+
+.about__para:first-child {
+  color: var(--bone);
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+.about__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: none;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--line) 0,
+    var(--line) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  background-size: 100% 1px;
+  background-position: top;
+  background-repeat: no-repeat;
+  max-width: 640px;
+}
+
+.about__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.about__stat-value {
+  font-family: var(--font-terminal);
+  font-size: 2.6rem;
+  font-weight: 400;
+  color: var(--amber);
+  text-shadow: 0 0 10px rgba(255, 180, 84, 0.35);
+}
+
+.about__stat-label {
+  font-size: 0.85rem;
+  color: var(--bone-dim);
+  line-height: 1.3;
+}
+
+@media (max-width: 720px) {
+  .about {
+    padding: 6rem 1.25rem;
+  }
+  .about__stats {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}

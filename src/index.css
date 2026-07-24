@@ -1,0 +1,88 @@
+:root {
+  /* Color tokens */
+  --ink: #12162c;
+  --ink-raised: #1c2144;
+  --bone: #ededea;
+  --bone-dim: #9aa0ad;
+  --amber: #ffb454;
+  --amber-dim: #9c7038;
+  --line: rgba(200, 210, 255, 0.12);
+  --glass: rgba(28, 33, 68, 0.55);
+
+  /* CRT screen tokens */
+  --crt-screen: #0b0e22;
+  --crt-glow: #ffb454;
+  --crt-cream: #ede6d3;
+  --crt-scanline: rgba(0, 0, 0, 0.35);
+
+  /* Type tokens */
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-terminal: "VT323", monospace;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='44' viewBox='0 0 30 44'%3E%3Crect x='2' y='2' width='26' height='40' rx='8' fill='%230b0e14' stroke='%23ede6d3' stroke-width='2'/%3E%3Ccircle cx='15' cy='11' r='3.2' fill='%23ffb454'/%3E%3Ccircle cx='9' cy='20' r='2.2' fill='%239aa0ad'/%3E%3Ccircle cx='21' cy='20' r='2.2' fill='%239aa0ad'/%3E%3Crect x='9' y='27' width='12' height='3' rx='1.5' fill='%239aa0ad'/%3E%3Crect x='9' y='33' width='12' height='3' rx='1.5' fill='%239aa0ad'/%3E%3C/svg%3E")
+      6 4,
+    auto;
+}
+
+a,
+button,
+[role="button"] {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='44' viewBox='0 0 30 44'%3E%3Crect x='2' y='2' width='26' height='40' rx='8' fill='%230b0e14' stroke='%23ffb454' stroke-width='2'/%3E%3Ccircle cx='15' cy='11' r='4' fill='%23ffb454'/%3E%3Ccircle cx='9' cy='20' r='2.2' fill='%23ede6d3'/%3E%3Ccircle cx='21' cy='20' r='2.2' fill='%23ede6d3'/%3E%3Crect x='9' y='27' width='12' height='3' rx='1.5' fill='%23ede6d3'/%3E%3Crect x='9' y='33' width='12' height='3' rx='1.5' fill='%23ede6d3'/%3E%3C/svg%3E")
+      6 4,
+    pointer;
+}
+
+#root {
+  position: relative;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+/* Visible keyboard focus */
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

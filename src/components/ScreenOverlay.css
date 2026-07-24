@@ -1,0 +1,64 @@
+.screen-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.screen-overlay__scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.12) 0px,
+    rgba(0, 0, 0, 0.12) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+}
+
+.screen-overlay__grain {
+  position: absolute;
+  inset: -20%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  animation: screenGrainShift 0.6s steps(3) infinite;
+}
+
+@keyframes screenGrainShift {
+  0% { transform: translate(0, 0); }
+  33% { transform: translate(-1.5%, 1%); }
+  66% { transform: translate(1%, -1.5%); }
+  100% { transform: translate(0, 0); }
+}
+
+.screen-overlay__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+}
+
+/* Persistent TV bezel: a fixed frame that stays around the viewport once
+   the hero's zoom hands off, so every later section reads as "on screen". */
+.screen-overlay__frame {
+  position: absolute;
+  inset: 0;
+  border: clamp(8px, 2.2vw, 28px) solid rgba(3, 4, 7, 0.92);
+  border-radius: clamp(14px, 2vw, 26px);
+  box-shadow:
+    0 0 0 1px rgba(255, 180, 84, 0.14) inset,
+    0 0 50px 8px rgba(0, 0, 0, 0.55) inset;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-overlay__grain {
+    animation: none;
+  }
+}
